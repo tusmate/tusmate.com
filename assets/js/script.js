@@ -1,206 +1,153 @@
-document.addEventListener('DOMContentLoaded', function() {
-    const prices = {
-        monthly: [
-            { original: '1.199,00', price: '599,00' },
-            { original: '1.699,00', price: '849,00' },
-            { original: '1.999,00', price: '999,00' }
-        ],
-        yearly: [
-            { original: '11.999,00', price: '5.999,00' },
-            { original: '16.999,00', price: '8.499,00' },
-            { original: '19.999,00', price: '9.999,00' }
-        ]
-    };
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
 
-    const animationOptions = {
-        threshold: 0.2,
-        rootMargin: '-20px 0px',
-        triggerOnce: true
-    };
+  /* ---- Theme ---- */
+  var themeBtn = document.getElementById('themeBtn');
+  try {
+    var saved = localStorage.getItem('tusmate-theme');
+    if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+  } catch (e) {}
+  function currentTheme() {
+    var attr = root.getAttribute('data-theme');
+    if (attr) return attr;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  if (themeBtn) themeBtn.addEventListener('click', function () {
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('tusmate-theme', next); } catch (e) {}
+  });
 
-    const pageLoader = document.querySelector('.page-loader');
-    const header = document.querySelector('header');
-    const hamburger = document.querySelector('.hamburger');
-    const navLinks = document.querySelector('.nav-links');
-    const heroElements = [
-        document.querySelector('.hero-mascot'),
-        document.querySelector('.hero-content h1'),
-        document.querySelector('.hero-content p'),
-        document.querySelector('.hero-buttons')
-    ];
-    const featureCards = document.querySelectorAll('.feature-card');
-    const steps = document.querySelectorAll('.step');
-    const pricingCards = document.querySelectorAll('.pricing-card');
-    const accordions = document.querySelectorAll('.accordion');
-    const sectionTitles = document.querySelectorAll('.section-title');
-    const pricingToggle = document.getElementById('pricingToggle');
-    const toggleOptions = document.querySelectorAll('.toggle-option');
-    const yearlySavingsBadge = document.querySelector('.yearly-savings');
-    const animatedElements = document.querySelectorAll(
-        '.fade-in, .slide-left, .slide-right, .fade-up, .fade-scale, .feature-card, .step, .pricing-card, .accordion, .section-title'
-    );
-
-    if (pageLoader) {
-        const progressBar = document.querySelector('.loader-progress-bar');
-        const loaderText = document.querySelector('.loader-text');
-        let progress = 0;
-        const interval = setInterval(() => {
-            progress += Math.random() * 10;
-            if (progress > 100) progress = 100;
-            progressBar.style.width = `${progress}%`;
-            loaderText.textContent = `Yükleniyor... ${Math.round(progress)}%`;
-            if (progress === 100) {
-                clearInterval(interval);
-                setTimeout(() => {
-                    pageLoader.classList.add('fade-out');
-                    startAnimations();
-                }, 500);
-            }
-        }, 200);
-    } else {
-        startAnimations();
-    }
-
-    function startAnimations() {
-        heroElements.forEach((el, index) => {
-            if (!el) return;
-            let animationClass = '';
-            if (index === 0) animationClass = 'fade-in';
-            else if (index === 1) animationClass = 'slide-left';
-            else if (index === 2) animationClass = 'slide-right';
-            else if (index === 3) animationClass = 'fade-in';
-            
-            if (animationClass) {
-                el.classList.add(animationClass);
-                el.style.animationDelay = `${index * 200 + 500}ms`;
-            }
-        });
-
-        featureCards.forEach((card, i) => {
-            card.style.animationDelay = `${i * 150}ms`;
-        });
-        
-        steps.forEach((step, i) => {
-            step.style.animationDelay = `${i * 150}ms`;
-        });
-        
-        pricingCards.forEach((card, i) => {
-            card.style.animationDelay = `${i * 150}ms`;
-        });
-        
-        accordions.forEach((accordion, i) => {
-            accordion.style.animationDelay = `${i * 100}ms`;
-        });
-        
-        sectionTitles.forEach(title => {
-            title.classList.add('fade-up');
-        });
-
-        initIntersectionObserver();
-    }
-
-    function initIntersectionObserver() {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const element = entry.target;
-                    let animationClass = '';
-                    if (element.classList.contains('fade-in')) animationClass = 'fade-in-active';
-                    else if (element.classList.contains('slide-left')) animationClass = 'slide-left-active';
-                    else if (element.classList.contains('slide-right')) animationClass = 'slide-right-active';
-                    else if (element.classList.contains('fade-up')) animationClass = 'fade-up-active';
-                    else if (element.classList.contains('fade-scale')) animationClass = 'fade-scale-active';
-                    else if (element.classList.contains('feature-card') || element.classList.contains('step') || element.classList.contains('accordion')) animationClass = 'fade-scale-active'; 
-                    else if (element.classList.contains('pricing-card')) animationClass = 'fade-up-active';
-                    else if (element.classList.contains('section-title')) animationClass = 'fade-up-active';
-
-                    if (animationClass) {
-                        element.classList.add(animationClass);
-                    }
-                    observer.unobserve(element);
-                }
-            });
-        }, animationOptions);
-        
-        animatedElements.forEach(element => {
-            observer.observe(element);
-        });
-    }
-
-    function togglePricing(isYearly) {
-        toggleOptions.forEach(option => {
-            if (option.dataset.plan === (isYearly ? 'yearly' : 'monthly')) {
-                option.classList.add('active');
-            } else {
-                option.classList.remove('active');
-            }
-        });
-
-        pricingCards.forEach((card, index) => {
-            const originalPriceEl = card.querySelector('.ribbon .original-price'); 
-            const pricingPriceEl = card.querySelector('.ribbon .pricing-price');
-            const priceData = isYearly ? prices.yearly[index] : prices.monthly[index];
-
-            if (priceData && originalPriceEl && pricingPriceEl) {
-                 originalPriceEl.textContent = `₺${priceData.original}`;
-                 pricingPriceEl.textContent = `₺${priceData.price}`;
-            } else {
-                console.error(`Price data or elements not found for card index: ${index}`);
-            }
-        });
-    }
-
-    if (hamburger && navLinks) {
-        hamburger.addEventListener('click', function() {
-            navLinks.classList.toggle('active');
-        });
-        
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-            });
-        });
-    }
-    
-    window.addEventListener('scroll', () => {
-        const scrollTop = window.scrollY;
-        
-        if (scrollTop > 100) {
-            header.classList.add('sticky');
-        } else {
-            header.classList.remove('sticky');
-        }
-    }, { passive: true });
-    
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            target.scrollIntoView({ behavior: 'smooth' });
-        });
+  /* ---- Mobile nav ---- */
+  var burger = document.getElementById('burger');
+  var navlinks = document.getElementById('navlinks');
+  if (burger && navlinks) {
+    burger.addEventListener('click', function () {
+      var open = navlinks.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-    
-    accordions.forEach(accordion => {
-        const header = accordion.querySelector('.accordion-header');
-        
-        header.addEventListener('click', () => {
-            accordion.classList.toggle('active');
-        });
+    navlinks.addEventListener('click', function (e) {
+      if (e.target.closest('a')) {
+        navlinks.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+      }
     });
-    
-    if (pricingToggle) {
-        togglePricing(pricingToggle.checked);
+  }
 
-        pricingToggle.addEventListener('change', function() {
-            togglePricing(this.checked);
-        });
-        
-        toggleOptions.forEach(option => {
-            option.addEventListener('click', () => {
-                const isYearly = option.dataset.plan === 'yearly';
-                pricingToggle.checked = isYearly;
-                togglePricing(isYearly);
-            });
-        });
+  /* ---- Sticky header ---- */
+  var head = document.querySelector('.site-head');
+  window.addEventListener('scroll', function () {
+    if (head) head.classList.toggle('stuck', window.scrollY > 10);
+  }, { passive: true });
+
+  /* ---- Smooth anchor scroll (no scrollIntoView) ---- */
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href');
+      if (id.length < 2) return;
+      var t = document.querySelector(id);
+      if (!t) return;
+      e.preventDefault();
+      var offset = (head ? head.offsetHeight : 0) + 8;
+      var y = t.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+
+  /* ---- Count-up ---- */
+  function countUp(el) {
+    var target = parseFloat(el.getAttribute('data-target')) || 0;
+    var suffix = el.getAttribute('data-suffix') || '';
+    if (reduce) { el.textContent = target.toLocaleString('tr-TR') + suffix; return; }
+    var start = null, dur = 1300;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased).toLocaleString('tr-TR') + suffix;
+      if (p < 1) requestAnimationFrame(step);
     }
-});
+    requestAnimationFrame(step);
+  }
+
+  /* ---- Reveal + triggers ---- */
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('in');
+        en.target.querySelectorAll && en.target.querySelectorAll('.count').forEach(countUp);
+        if (en.target.classList.contains('count')) countUp(en.target);
+        io.unobserve(en.target);
+      });
+    }, { threshold: 0.2, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal, .count').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+    document.querySelectorAll('.count').forEach(countUp);
+  }
+
+  /* ---- Hero XP bar fill ---- */
+  window.addEventListener('load', function () {
+    document.querySelectorAll('.xpbar__fill').forEach(function (f) {
+      var v = f.getAttribute('data-fill') || '0';
+      if (reduce) { f.style.transition = 'none'; }
+      requestAnimationFrame(function () { f.style.width = v + '%'; });
+    });
+  });
+
+  /* ---- Map rail fill on scroll ---- */
+  var trail = document.getElementById('trail');
+  var railFill = document.getElementById('railFill');
+  if (trail && railFill && !reduce) {
+    var onScroll = function () {
+      var r = trail.getBoundingClientRect();
+      var vh = window.innerHeight;
+      var prog = (vh * 0.7 - r.top) / (r.height);
+      prog = Math.max(0, Math.min(1, prog));
+      railFill.style.height = (prog * 100) + '%';
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  } else if (railFill) {
+    railFill.style.height = '55%';
+  }
+
+  /* ---- Pricing toggle ---- */
+  var sw = document.getElementById('planSwitch');
+  var ribbon = document.querySelector('.ribbon');
+  function setPlan(yearly) {
+    if (sw) sw.setAttribute('aria-checked', yearly ? 'true' : 'false');
+    document.querySelectorAll('.toggle-lab').forEach(function (l) {
+      l.classList.toggle('is-on', l.getAttribute('data-plan') === (yearly ? 'yearly' : 'monthly'));
+    });
+    if (ribbon) ribbon.style.visibility = yearly ? 'visible' : 'hidden';
+    document.querySelectorAll('.tier__price').forEach(function (p) {
+      var was = p.querySelector('.was');
+      var now = p.querySelector('.now b');
+      var per = p.querySelector('.per');
+      var key = yearly ? 'data-y' : 'data-m';
+      if (was) was.textContent = '₺' + was.getAttribute(key);
+      if (now) now.textContent = now.getAttribute(key);
+      if (per) per.textContent = per.getAttribute(key);
+    });
+  }
+  if (sw) {
+    sw.addEventListener('click', function () {
+      setPlan(sw.getAttribute('aria-checked') !== 'true');
+    });
+    setPlan(true);
+  }
+
+  /* ---- FAQ accordion ---- */
+  document.querySelectorAll('.acc__q').forEach(function (q) {
+    q.addEventListener('click', function () {
+      var open = q.getAttribute('aria-expanded') === 'true';
+      q.setAttribute('aria-expanded', open ? 'false' : 'true');
+      var a = q.nextElementSibling;
+      if (a) a.style.maxHeight = open ? '0px' : (a.scrollHeight + 20) + 'px';
+    });
+  });
+})();
