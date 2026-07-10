@@ -14,17 +14,23 @@
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TUSMATE">
+    <meta property="og:locale" content="tr_TR">
     <meta property="og:url" content="https://tusmate.com/">
     <meta property="og:title" content="TUSMATE - TUS'a Hazırlığın Oyunu">
     <meta property="og:description" content="TUS hazırlığını bir oyuna çevir. 13.000+ soru, oyun haritası, günlük görevler ve seri sistemiyle uzmanlığa giden yola çık.">
     <meta property="og:image" content="https://tusmate.com/assets/images/og_logo.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="TUSMATE - TUS'a hazırlığın oyunu. 11 ünite, 210 alt ünite, 13.000+ soru.">
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://tusmate.com/">
-    <meta property="twitter:title" content="TUSMATE - TUS'a Hazırlığın Oyunu">
-    <meta property="twitter:description" content="TUS hazırlığını bir oyuna çevir. 13.000+ soru, oyun haritası, günlük görevler ve seri sistemiyle uzmanlığa giden yola çık.">
-    <meta property="twitter:image" content="https://tusmate.com/assets/images/og_logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@tusmate199927">
+    <meta name="twitter:url" content="https://tusmate.com/">
+    <meta name="twitter:title" content="TUSMATE - TUS'a Hazırlığın Oyunu">
+    <meta name="twitter:description" content="TUS hazırlığını bir oyuna çevir. 13.000+ soru, oyun haritası, günlük görevler ve seri sistemiyle uzmanlığa giden yola çık.">
+    <meta name="twitter:image" content="https://tusmate.com/assets/images/og_logo.png">
 
     <!-- Canonical URL -->
     <link rel="canonical" href="https://tusmate.com/">
@@ -40,7 +46,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Styles -->
-    <link rel="stylesheet" href="assets/css/style.css?v=2">
+    <link rel="stylesheet" href="assets/css/style.css?v=3">
 </head>
 <body>
   <!-- ===== Header ===== -->
@@ -97,7 +103,7 @@
           <div class="hud hud--coin">🌰 <b class="count" data-target="3000">0</b> bakiye</div>
           <div class="speech">Hazır mısın?</div>
           <div class="mascot-node">
-            <img class="mascot" src="assets/images/logo.png" alt="Dr. Fındık, TUSMATE'in sincap doktor maskotu" width="360" height="415" />
+            <img class="mascot" src="assets/images/logo.webp" alt="Dr. Fındık, TUSMATE'in sincap doktor maskotu" width="720" height="720" fetchpriority="high" decoding="async" />
           </div>
           <svg class="hero-trail" viewBox="0 0 200 160" aria-hidden="true" preserveAspectRatio="none"><path d="M100 0 C 60 40, 150 70, 100 110 S 40 150, 100 160" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/></svg>
         </div>
@@ -137,7 +143,7 @@
               <h3 class="display">Hatalarını İncele</h3>
               <p>Yanlış cevapların biriktikçe, tam onlardan derlenen sana özel bir alıştırma seviyesi hazırlanır. Eksiğini tam yerinden kapat.</p>
             </div>
-            <img class="pcard__peek" src="assets/images/logo.png" alt="" aria-hidden="true" />
+            <img class="pcard__peek" src="assets/images/logo.webp" alt="" aria-hidden="true" width="720" height="720" loading="lazy" decoding="async" />
           </article>
           <article class="pcard reveal"><div class="pcard__icon">✅</div><h3 class="display">Günlük Görevler</h3><p>Her gün 250 deneyim, 15 dakika çalışma ve 5 bölüm. Küçük hedefler, büyük ivme.</p></article>
           <article class="pcard reveal"><div class="pcard__icon">🔥</div><h3 class="display">Günlük Seri</h3><p>Her gün çalış, serini büyüt. Seri takvimiyle istikrarını gözünle gör.</p></article>
@@ -391,7 +397,7 @@
   <footer class="site-foot">
     <div class="summit">
       <div class="wrap summit-inner">
-        <img class="summit__mascot" src="assets/images/logo.png" alt="" aria-hidden="true" />
+        <img class="summit__mascot" src="assets/images/logo.webp" alt="" aria-hidden="true" width="720" height="720" loading="lazy" decoding="async" />
         <div class="summit__copy">
           <h2 class="display">Zirveye hazır mısın?</h2>
           <p>Yeni üyelere ilk 3 gün Gold Premium hediye. İlk deneyimini bugün kazan, Fındık seni bekliyor.</p>
@@ -422,20 +428,73 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://tusmate.com/#website",
+    "url": "https://tusmate.com/",
+    "name": "TUSMATE",
+    "inLanguage": "tr-TR",
+    "publisher": { "@id": "https://tusmate.com/#organization" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://tusmate.com/#webpage",
+    "url": "https://tusmate.com/",
+    "name": "TUSMATE - TUS'a Hazırlığın Oyunu",
+    "description": "TUS hazırlığını bir oyuna çeviren platform: 11 ünite, 210 alt ünite, 13.000+ soru, oyun haritası, günlük görevler ve seri sistemi.",
+    "isPartOf": { "@id": "https://tusmate.com/#website" },
+    "about": { "@id": "https://tusmate.com/#software" },
+    "primaryImageOfPage": {
+      "@type": "ImageObject",
+      "url": "https://tusmate.com/assets/images/og_logo.png",
+      "width": 1200,
+      "height": 630
+    },
+    "inLanguage": "tr-TR",
+    "dateModified": "2026-07-10"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": "https://tusmate.com/#software",
     "name": "TUSMATE",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "Android, iOS, Web",
+    "url": "https://tusmate.app",
+    "inLanguage": "tr-TR",
+    "publisher": { "@id": "https://tusmate.com/#organization" },
     "description": "TUS sınavına hazırlanmak için oyunlaştırılmış bir eğitim platformu. 11 ünite, 210 alt ünite, 13.000+ soru; oyun haritası, günlük görevler ve seri sistemi.",
+    "featureList": [
+      "11 ana ünite, 210 alt ünite, 13.000+ soru",
+      "Oyun haritası ile ünite ünite ilerleme",
+      "Günlük görevler ve günlük seri sistemi",
+      "Skor tablosu ve ligler",
+      "Hatalarını İncele: yanlışlardan derlenen kişiye özel alıştırma",
+      "Çoktan seçmeli, boşluk doldurma ve eşleştirme soru tipleri"
+    ],
     "aggregateRating": {
       "@type": "AggregateRating",
       "ratingValue": "5.0",
-      "reviewCount": "150"
+      "reviewCount": "150",
+      "bestRating": "5",
+      "worstRating": "1"
     },
     "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "TRY"
+      "@type": "AggregateOffer",
+      "priceCurrency": "TRY",
+      "lowPrice": "0",
+      "highPrice": "9999",
+      "offerCount": "4",
+      "offers": [
+        { "@type": "Offer", "name": "Base Camp (Ücretsiz)", "price": "0", "priceCurrency": "TRY" },
+        { "@type": "Offer", "name": "Bronze Premium (yıllık)", "price": "5999", "priceCurrency": "TRY" },
+        { "@type": "Offer", "name": "Silver Premium (yıllık)", "price": "8499", "priceCurrency": "TRY" },
+        { "@type": "Offer", "name": "Gold Premium (yıllık)", "price": "9999", "priceCurrency": "TRY" }
+      ]
     }
   }
   </script>
@@ -443,9 +502,16 @@
   {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": "https://tusmate.com/#organization",
     "name": "TUSMATE",
-    "url": "https://tusmate.com",
-    "logo": "https://tusmate.com/assets/images/logo.png",
+    "url": "https://tusmate.com/",
+    "description": "TUS hazırlığını oyunlaştıran; oyun haritası, günlük görevler ve seri sistemiyle çalışan eğitim platformu.",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://tusmate.com/assets/images/logo.png",
+      "width": 1024,
+      "height": 1024
+    },
     "sameAs": [
       "https://www.instagram.com/tusmateapp",
       "https://youtube.com/@tusmate",

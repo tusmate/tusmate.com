@@ -1,4 +1,25 @@
+# TUSMATE - https://tusmate.com
+# Default: allow everyone
 User-agent: *
+Allow: /
+
+# AI search & answer engines — explicitly welcomed so TUSMATE can be
+# indexed, cited and recommended in AI answers (ChatGPT, Claude,
+# Perplexity, Gemini / Google AI Overviews, Copilot, etc.)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: anthropic-ai
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Amazonbot
+User-agent: Meta-ExternalAgent
+User-agent: CCBot
 Allow: /
 
 Sitemap: https://tusmate.com/sitemap.xml
