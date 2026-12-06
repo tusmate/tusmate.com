@@ -1,45 +1,77 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="refresh" content="5; url=/">
-    <meta name="robots" content="noindex">
-    <title>Sayfa Bulunamadı - TUSMATE</title>
-    <link rel="icon" type="image/png" href="/assets/images/favicon.png">
-    <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
-    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sayfa bulunamadı · TUSMATE</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#2E4B3C" />
+    <link rel="icon" href="/assets/images/favicon.ico" sizes="any" />
     <style>
-      :root{--paper:#FBF3E4;--surface:#FFFDF8;--ink:#3A2317;--ink-soft:#6b5240;--primary:#E8622A;--primary-deep:#B23A16;--gold-pop:#F2A900;--line:#E7D8BF}
-      @media (prefers-color-scheme:dark){:root{--paper:#1E1712;--surface:#2A221C;--ink:#F4E8D6;--ink-soft:#c4b4a2;--line:#3B3129}}
-      *{margin:0;padding:0;box-sizing:border-box}
-      body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
-        font-family:'Figtree',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;
-        text-align:center;padding:32px;-webkit-font-smoothing:antialiased;
-        background-image:radial-gradient(rgba(178,120,60,.10) 1.1px,transparent 1.2px);background-size:24px 24px}
-      .mascot{width:130px;height:auto;margin-bottom:8px;filter:drop-shadow(0 14px 18px rgba(58,35,23,.22))}
-      h1{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:clamp(1.6rem,5vw,2.4rem);color:var(--ink);margin-bottom:10px}
-      .code{font-family:'Baloo 2',system-ui,sans-serif;font-weight:700;color:var(--primary);letter-spacing:.1em;font-size:.9rem;margin-bottom:14px}
-      p{color:var(--ink-soft);max-width:44ch;margin:0 auto 8px}
-      a.home{display:inline-flex;align-items:center;gap:.4em;margin-top:22px;font-family:'Baloo 2',system-ui,sans-serif;font-weight:700;
-        color:#FFFDF8;background:var(--primary);text-decoration:none;padding:13px 26px;border-radius:999px;
-        box-shadow:0 4px 0 var(--primary-deep),0 10px 22px rgba(178,58,22,.26);transition:transform .12s ease,background .18s ease}
-      a.home:hover{background:var(--primary-deep)}
-      a.home:active{transform:translateY(3px);box-shadow:0 1px 0 var(--primary-deep)}
-      footer{margin-top:40px;color:var(--ink-soft);font-size:.82rem;opacity:.8}
-      footer a{color:var(--primary);text-decoration:none}
+      @font-face {
+        font-family: "Baloo 2";
+        src: url("/assets/fonts/Baloo2-ExtraBold.ttf") format("truetype");
+        font-weight: 800;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Figtree";
+        src: url("/assets/fonts/Figtree-Regular.ttf") format("truetype");
+        font-weight: 400;
+        font-display: swap;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: #fbf3e4;
+        color: #3a2317;
+        font: 400 17px/1.6 "Figtree", system-ui, sans-serif;
+        text-align: center;
+      }
+      img {
+        width: 150px;
+        height: auto;
+        margin: 0 auto;
+        display: block;
+      }
+      h1 {
+        margin: 12px 0 0;
+        font: 800 clamp(32px, 6vw, 48px) / 1.1 "Baloo 2", system-ui, sans-serif;
+      }
+      p {
+        margin: 10px auto 0;
+        max-width: 28em;
+        color: #6b5240;
+      }
+      a.btn {
+        display: inline-block;
+        margin-top: 26px;
+        padding: 13px 24px;
+        border-radius: 16px;
+        background: #c2491d;
+        color: #fff;
+        font-weight: 700;
+        text-decoration: none;
+        box-shadow: 0 5px 0 #8f3414;
+      }
+      a.btn:hover {
+        transform: translateY(2px);
+        box-shadow: 0 3px 0 #8f3414;
+      }
     </style>
-</head>
-<body>
-    <img class="mascot" src="/assets/images/logo.png" alt="Dr. Fındık, TUSMATE maskotu" />
-    <span class="code">404 · KAYIP PATİKA</span>
-    <h1>Bu patika haritada yok.</h1>
-    <p>Aradığın sayfayı bulamadık. 5 saniye içinde ana sayfaya (base camp) yönlendirileceksin.</p>
-    <p>Yönlendirme çalışmazsa aşağıdan devam edebilirsin.</p>
-    <a class="home" href="/">🏕️ Ana sayfaya dön</a>
-    <footer>© 2026 TUSMATE · <a href="mailto:info@tusmate.com">info@tusmate.com</a></footer>
-</body>
+  </head>
+  <body>
+    <main>
+      <img src="/assets/images/mascot/speaking.svg" width="150" height="150" alt="" />
+      <h1>Bu sayfa haritada yok</h1>
+      <p>Aradığın sayfa taşınmış ya da hiç olmamış olabilir. Ana sayfadan yoluna devam edebilirsin.</p>
+      <a class="btn" href="/">Ana sayfaya dön</a>
+    </main>
+  </body>
 </html>
