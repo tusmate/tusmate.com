@@ -644,29 +644,6 @@ p {
   color: var(--soft-ink);
 }
 
-/* Returning students */
-.back {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 28px;
-  align-items: center;
-  padding: 36px 40px;
-  border-radius: 28px;
-  background: var(--surface);
-  border: 1.5px dashed var(--orange);
-}
-.back img {
-  width: 110px;
-}
-.back h2 {
-  font-size: clamp(26px, 3vw, 34px);
-}
-.back p {
-  margin-top: 10px;
-  color: var(--soft-ink);
-  font-size: 18px;
-}
-
 /* Questions */
 .faq-wrap {
   display: grid;
@@ -888,13 +865,6 @@ p {
   }
   .steps li::before {
     left: 18px;
-  }
-  .back {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 28px 24px;
-  }
-  .back img {
-    width: 88px;
   }
   .trial {
     flex-direction: column;
