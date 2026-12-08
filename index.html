@@ -1,588 +1,530 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TUSMATE - TUS'a Hazırlığın Oyunu | Oyunlaştırılmış TUS Eğitimi</title>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TUSMATE: TUS’a oyun gibi hazırlan</title>
+    <meta
+      name="description"
+      content="13.000’den fazla açıklamalı soru, 1.300’den fazla seviye, akıllı tekrar, akıllı kitaplar ve TUS denemeleri tek haritada. iPhone, Android ve web’de. Yeni hesaplara 3 gün Premium hediye."
+    />
+    <link rel="canonical" href="https://tusmate.com/" />
+    <meta name="theme-color" content="#2E4B3C" />
+    <meta name="apple-itunes-app" content="app-id=6743790515" />
+    <link rel="icon" href="assets/images/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
+    <link rel="preload" href="assets/fonts/Baloo2-ExtraBold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/Figtree-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/css/site.css?v=2" />
 
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="TUSMATE ile TUS hazırlığını bir oyuna çevir. 11 ünite, 210 alt ünite, 13.000+ soru; deneyim topla, seri yap, bölümleri geç. Fındık sana rehberlik etsin.">
-    <meta name="keywords" content="TUS, TUS sınavı, tıpta uzmanlık sınavı, TUS hazırlık, TUS soru bankası, TUS eğitim, TUS app, tıp öğrencileri, tus çalışma, tıp eğitimi">
-    <meta name="author" content="TUSMATE">
-    <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#E8622A">
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TUSMATE" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:url" content="https://tusmate.com/" />
+    <meta property="og:title" content="TUSMATE: TUS’a oyun gibi hazırlan" />
+    <meta
+      property="og:description"
+      content="13.000’den fazla açıklamalı soru, akıllı tekrar, akıllı kitaplar ve TUS denemeleri tek haritada. Yeni hesaplara 3 gün Premium hediye."
+    />
+    <meta property="og:image" content="https://tusmate.com/assets/images/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Dr. Fındık ve TUSMATE uygulamasının haritası" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@tusmate199927" />
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="TUSMATE">
-    <meta property="og:locale" content="tr_TR">
-    <meta property="og:url" content="https://tusmate.com/">
-    <meta property="og:title" content="TUSMATE - TUS'a Hazırlığın Oyunu">
-    <meta property="og:description" content="TUS hazırlığını bir oyuna çevir. 13.000+ soru, oyun haritası, günlük görevler ve seri sistemiyle uzmanlığa giden yola çık.">
-    <meta property="og:image" content="https://tusmate.com/assets/images/og_logo.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="TUSMATE - TUS'a hazırlığın oyunu. 11 ünite, 210 alt ünite, 13.000+ soru.">
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@tusmate199927">
-    <meta name="twitter:url" content="https://tusmate.com/">
-    <meta name="twitter:title" content="TUSMATE - TUS'a Hazırlığın Oyunu">
-    <meta name="twitter:description" content="TUS hazırlığını bir oyuna çevir. 13.000+ soru, oyun haritası, günlük görevler ve seri sistemiyle uzmanlığa giden yola çık.">
-    <meta name="twitter:image" content="https://tusmate.com/assets/images/og_logo.png">
-
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://tusmate.com/">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="assets/images/favicon.png">
-    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
-    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Styles -->
-    <link rel="stylesheet" href="assets/css/style.css?v=3">
-</head>
-<body>
-  <!-- ===== Header ===== -->
-  <header class="site-head" id="top">
-    <div class="wrap head-inner">
-      <a href="#top" class="brandmark" aria-label="TUSMATE ana sayfa">
-        <span class="brandmark__word">TUSMATE</span>
-      </a>
-      <nav class="nav" aria-label="Ana menü">
-        <ul class="nav__links" id="navlinks">
-          <li><a href="#map">Harita</a></li>
-          <li><a href="#steps">Nasıl Çalışır</a></li>
-          <li><a href="#pricing">Abonelik</a></li>
-          <li><a href="#faq">SSS</a></li>
-        </ul>
-      </nav>
-      <div class="head-actions">
-        <button class="theme-btn" id="themeBtn" type="button" aria-label="Karanlık modu aç/kapat">
-          <span class="theme-btn__sun" aria-hidden="true">☀️</span>
-          <span class="theme-btn__moon" aria-hidden="true">🌙</span>
-        </button>
-        <a href="https://tusmate.app" class="btn btn--primary btn--sm" target="_blank" rel="noopener">Şimdi Başla</a>
-        <button class="burger" id="burger" type="button" aria-label="Menü" aria-expanded="false" aria-controls="navlinks">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <!-- ===== Hero - Base Camp ===== -->
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <span class="kicker">TUS MACERASI</span>
-          <h1 class="display hero-title">Uzmanlığa giden <span class="rust">yol</span> burada başlıyor.</h1>
-          <p class="hero-sub">11 üniteyi, 210 alt üniteyi ve 13.000+ soruyu bir oyunu bitirir gibi tamamla. Her oturumda deneyim topla, serini büyüt.</p>
-          <div class="hero-cta">
-            <div class="cta-stack">
-              <a href="https://tusmate.app" class="btn btn--primary btn--lg" target="_blank" rel="noopener">Şimdi Başla</a>
-              <span class="cta-note">🎁 İlk 3 gün Gold Premium hediye</span>
-            </div>
-            <a href="#map" class="btn btn--ghost btn--lg js-scroll">Haritayı keşfet ↓</a>
-          </div>
-          <p class="hero-trust"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 · binlerce hekim adayının macerası</p>
-        </div>
-
-        <div class="hero-stage" aria-hidden="false">
-          <div class="hud hud--streak">🔥 <b>12</b> gün seri</div>
-          <div class="hud hud--xp">
-            <div class="hud-xp-top"><span>Günlük görev</span><span class="hud-xp-num">180/250</span></div>
-            <div class="xpbar"><i class="xpbar__fill" data-fill="72"></i></div>
-          </div>
-          <div class="hud hud--coin">🌰 <b class="count" data-target="3000">0</b> bakiye</div>
-          <div class="speech">Hazır mısın?</div>
-          <div class="mascot-node">
-            <img class="mascot" src="assets/images/logo.webp" alt="Dr. Fındık, TUSMATE'in sincap doktor maskotu" width="720" height="720" fetchpriority="high" decoding="async" />
-          </div>
-          <svg class="hero-trail" viewBox="0 0 200 160" aria-hidden="true" preserveAspectRatio="none"><path d="M100 0 C 60 40, 150 70, 100 110 S 40 150, 100 160" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/></svg>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Credibility band ===== -->
-    <section class="cred" aria-label="Rakamlarla TUSMATE">
-      <div class="wrap cred-grid">
-        <div class="coin reveal"><span class="coin__num display count" data-target="13000" data-suffix="+">0</span><span class="coin__lab">Soru</span></div>
-        <div class="coin reveal"><span class="coin__num display count" data-target="11">0</span><span class="coin__lab">Ana Ünite</span></div>
-        <div class="coin reveal"><span class="coin__num display count" data-target="210">0</span><span class="coin__lab">Alt Ünite</span></div>
-        <div class="coin reveal"><span class="coin__num display">Binlerce</span><span class="coin__lab">Hekim Adayı</span></div>
-      </div>
-    </section>
-
-    <!-- ===== Power-ups (features) ===== -->
-    <section class="power" id="features">
-      <div class="wrap">
-        <div class="sec-head">
-          <span class="kicker">GÜÇLENDİRMELER</span>
-          <h2 class="display sec-title">Neden TUSMATE? Cephaneliğin hazır.</h2>
-          <p class="sec-sub">Her özellik, seni sınav gününe bir adım daha yaklaştıran bir güçlendirme.</p>
-        </div>
-        <div class="power-grid">
-          <article class="pcard pcard--hero reveal">
-            <div class="pcard__tab">✦</div>
-            <div class="radar" aria-hidden="true">
-              <span class="radar__ring"></span><span class="radar__ring"></span><span class="radar__ring"></span>
-              <span class="radar__sweep"></span>
-              <b class="radar__dot" style="--x:18%;--y:30%"></b>
-              <b class="radar__dot" style="--x:70%;--y:22%"></b>
-              <b class="radar__dot radar__dot--weak" style="--x:64%;--y:68%"></b>
-              <b class="radar__dot radar__dot--weak" style="--x:30%;--y:72%"></b>
-            </div>
-            <div class="pcard__body">
-              <h3 class="display">Hatalarını İncele</h3>
-              <p>Yanlış cevapların biriktikçe, tam onlardan derlenen sana özel bir alıştırma seviyesi hazırlanır. Eksiğini tam yerinden kapat.</p>
-            </div>
-            <img class="pcard__peek" src="assets/images/logo.webp" alt="" aria-hidden="true" width="720" height="720" loading="lazy" decoding="async" />
-          </article>
-          <article class="pcard reveal"><div class="pcard__icon">✅</div><h3 class="display">Günlük Görevler</h3><p>Her gün 250 deneyim, 15 dakika çalışma ve 5 bölüm. Küçük hedefler, büyük ivme.</p></article>
-          <article class="pcard reveal"><div class="pcard__icon">🔥</div><h3 class="display">Günlük Seri</h3><p>Her gün çalış, serini büyüt. Seri takvimiyle istikrarını gözünle gör.</p></article>
-          <article class="pcard reveal"><div class="pcard__icon">🏆</div><h3 class="display">Skor Tablosu &amp; Ligler</h3><p>Arkadaşlarınla yarış, ligde derece kazan, sıralamada yüksel.</p></article>
-          <article class="pcard reveal"><div class="pcard__icon">🌰</div><h3 class="display">Bakiye ile Kilit Aç</h3><p>Kazandığın bakiyeyle seviyelerin, kitapların ve soru açıklamalarının kilidini aç.</p></article>
-          <article class="pcard reveal"><div class="pcard__icon">🧩</div><h3 class="display">Farklı Soru Tipleri</h3><p>Çoktan seçmeli, boşluk doldurma ve eşleştirme sorularıyla konuları farklı açılardan pekiştir.</p></article>
-          <article class="pcard reveal"><div class="pcard__icon">🔔</div><h3 class="display">Akıllı Bildirimler</h3><p>Görevlerini ve serini zamanında hatırlatan, motive eden nazik bildirimler.</p></article>
-          <article class="pcard reveal"><div class="pcard__icon">📚</div><h3 class="display">Kitaplar &amp; Duyurular</h3><p>Güncel TUS kitapları ve duyurular hep parmaklarının ucunda.</p></article>
-          <article class="pcard reveal"><div class="pcard__icon">📝</div><h3 class="display">Eğitim Dokümanları</h3><p>Her alt ünite için hazırlanmış ders dokümanlarıyla önce öğren, sonra sorularla pekiştir.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Game map ===== -->
-    <section class="map" id="map">
-      <div class="wrap">
-        <div class="sec-head">
-          <span class="kicker kicker--onDark">OYUN HARİTASI</span>
-          <h2 class="display sec-title sec-title--light">Bilgi Ormanı'na hoş geldin.</h2>
-          <p class="sec-sub sec-sub--light">11 ana ünite, 210 alt ünite. Hepsi tırmanacağın tek bir harita; her bölüm bir adım daha ileri.</p>
-        </div>
-        <div class="trail" id="trail">
-          <div class="trail__rail"><i class="trail__rail-fill" id="railFill"></i></div>
-          <ol class="trail__list">
-            <li class="tnode tnode--done reveal" data-side="l"><span class="tnode__badge">1</span><div class="tnode__card"><b>Fizyoloji ve Histoloji</b><span>13 alt ünite</span></div></li>
-            <li class="tnode tnode--done reveal" data-side="r"><span class="tnode__badge">2</span><div class="tnode__card"><b>Biyokimya</b><span>8 alt ünite</span></div></li>
-            <li class="tnode tnode--done reveal" data-side="l"><span class="tnode__badge">3</span><div class="tnode__card"><b>Farmakoloji</b><span>19 alt ünite</span></div></li>
-            <li class="tnode tnode--done reveal" data-side="r"><span class="tnode__badge">4</span><div class="tnode__card"><b>Anatomi</b><span>13 alt ünite</span></div></li>
-            <li class="tnode tnode--here reveal" data-side="l"><span class="tnode__badge">5</span><div class="tnode__card"><b>Patoloji</b><span class="here-tag">26 alt ünite</span></div></li>
-            <li class="tnode tnode--lock reveal" data-side="r"><span class="tnode__badge">🔒</span><div class="tnode__card"><b>Mikrobiyoloji</b><span>28 alt ünite · kilidi aç</span></div></li>
-            <li class="tnode tnode--lock reveal" data-side="l"><span class="tnode__badge">🔒</span><div class="tnode__card"><b>Dahiliye</b><span>10 alt ünite · kilidi aç</span></div></li>
-            <li class="tnode tnode--lock reveal" data-side="r"><span class="tnode__badge">🔒</span><div class="tnode__card"><b>Pediatri</b><span>16 alt ünite · kilidi aç</span></div></li>
-            <li class="tnode tnode--lock reveal" data-side="l"><span class="tnode__badge">🔒</span><div class="tnode__card"><b>Genel Cerrahi</b><span>29 alt ünite · kilidi aç</span></div></li>
-            <li class="tnode tnode--lock reveal" data-side="r"><span class="tnode__badge">🔒</span><div class="tnode__card"><b>Küçük Stajlar</b><span>16 alt ünite · kilidi aç</span></div></li>
-            <li class="tnode tnode--lock reveal" data-side="l"><span class="tnode__badge">🔒</span><div class="tnode__card"><b>Kadın Doğum</b><span>32 alt ünite · kilidi aç</span></div></li>
-          </ol>
-          <div class="trail__summit reveal"><span class="flag">🚩</span><b class="display">TUS Zirvesi</b></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== In-app: leaderboard + quests ===== -->
-    <section class="app">
-      <div class="wrap">
-        <div class="sec-head">
-          <span class="kicker">CANLI UYGULAMA</span>
-          <h2 class="display sec-title">Skor tablosunda yüksel.</h2>
-          <p class="sec-sub">Her oturumda deneyim kazanırsın, ligde yükselirsin. Günlük görevlerini tamamla, serini sürdür.</p>
-        </div>
-        <div class="app-grid">
-          <div class="appcard reveal">
-            <div class="appcard__head"><b>🏆 Skor Tablosu</b><span>Bu hafta · deneyim</span></div>
-            <ul class="board">
-              <li><span class="rank">🥇</span><span class="who">Elif K.</span><span class="xp">12.480</span></li>
-              <li><span class="rank">🥈</span><span class="who">Mert A.</span><span class="xp">11.920</span></li>
-              <li><span class="rank">🥉</span><span class="who">Zeynep D.</span><span class="xp">11.310</span></li>
-              <li class="board__me"><span class="rank">7</span><span class="who">Sen 🔥</span><span class="xp">8.640</span></li>
-            </ul>
-          </div>
-          <div class="appcard reveal">
-            <div class="appcard__head"><b>✅ Bugünün Görevleri</b><span>2/3</span></div>
-            <ul class="quests">
-              <li class="done"><span class="q-check">✓</span> 250 deneyim kazan</li>
-              <li class="done"><span class="q-check">✓</span> Öğrenmek için 15 dakika çalış</li>
-              <li><span class="q-check"></span> 5 bölüm bitir</li>
-            </ul>
-            <a href="https://tusmate.app" class="btn btn--gold btn--block" target="_blank" rel="noopener">Bugünün görevlerine git</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== How it works ===== -->
-    <section class="steps" id="steps">
-      <div class="wrap">
-        <div class="sec-head">
-          <span class="kicker">MACERA</span>
-          <h2 class="display sec-title">4 adımda zirveye.</h2>
-        </div>
-        <ol class="step-row">
-          <li class="step reveal"><span class="step__n display">1</span><b>Kaydol &amp; başla</b><p>Saniyeler içinde haritana adım at.</p></li>
-          <li class="step reveal"><span class="step__n display">2</span><b>Soru çöz, deneyim kazan</b><p>Her oturum seni ileri taşır.</p></li>
-          <li class="step reveal"><span class="step__n display">3</span><b>Yanlışlarını gözden geçir</b><p>Eksik konularını tam yerinden kapat.</p></li>
-          <li class="step reveal"><span class="step__n display">4</span><b>Serini sürdür, zirveye tırman</b><p>Bölümleri geç, sıralamada yüksel.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ===== Testimonials ===== -->
-    <section class="voices">
-      <div class="wrap">
-        <div class="sec-head">
-          <span class="kicker">HEKİM ADAYLARI</span>
-          <h2 class="display sec-title">Onları ayakta tutan macera.</h2>
-        </div>
-        <div class="voice-grid">
-          <figure class="voice reveal">
-            <span class="tape" aria-hidden="true"></span>
-            <div class="voice__top"><span class="avatar">E</span><div><b>Elif K.</b><span class="voice__rank">Dr. adayı · 🔥 45 gün seri</span></div></div>
-            <blockquote>"Her sabah günlük görevleri yapmak alışkanlık oldu. Serimi bozmamak için düzenli çalıştım; en çok bu işime yaradı."</blockquote>
-            <div class="acorns" aria-label="5 üzerinden 5">★★★★★</div>
-          </figure>
-          <figure class="voice reveal">
-            <span class="tape" aria-hidden="true"></span>
-            <div class="voice__top"><span class="avatar">M</span><div><b>Mert A.</b><span class="voice__rank">Dr. adayı</span></div></div>
-            <blockquote>"Yanlışlarımdan derlenen alıştırma seviyesi tam ihtiyacım olan şeydi. Sürekli hata yaptığım konuları görüp oradan tekrar ettim."</blockquote>
-            <div class="acorns" aria-label="5 üzerinden 5">★★★★★</div>
-          </figure>
-          <figure class="voice reveal">
-            <span class="tape" aria-hidden="true"></span>
-            <div class="voice__top"><span class="avatar">Z</span><div><b>Zeynep D.</b><span class="voice__rank">Dr. adayı · 🏆 1. lig</span></div></div>
-            <blockquote>"Skor tablosunda arkadaşlarımla yarışmak çalışmayı eğlenceli hale getirdi. Stresli dönemde motivasyonumu ayakta tutan buydu."</blockquote>
-            <div class="acorns" aria-label="5 üzerinden 5">★★★★★</div>
-          </figure>
-          <figure class="voice reveal">
-            <span class="tape" aria-hidden="true"></span>
-            <div class="voice__top"><span class="avatar">S</span><div><b>Selin T.</b><span class="voice__rank">Dr. adayı · 📱 mobil</span></div></div>
-            <blockquote>"Molalarda, yolda, seyahatte... telefonu açıp hızlıca soru çözmek çok kolay. Nerede olursam olayım çalışmaya devam edebiliyorum."</blockquote>
-            <div class="acorns" aria-label="5 üzerinden 5">★★★★★</div>
-          </figure>
-          <figure class="voice reveal">
-            <span class="tape" aria-hidden="true"></span>
-            <div class="voice__top"><span class="avatar">K</span><div><b>Kaan Y.</b><span class="voice__rank">Dr. adayı</span></div></div>
-            <blockquote>"210 alt üniteyi ilk gördüğümde nereden başlayacağımı bilemedim. Haritada adım adım ilerleyip ne kadar yol katettiğimi görmek beni hep diri tuttu."</blockquote>
-            <div class="acorns" aria-label="5 üzerinden 5">★★★★★</div>
-          </figure>
-          <figure class="voice reveal">
-            <span class="tape" aria-hidden="true"></span>
-            <div class="voice__top"><span class="avatar">B</span><div><b>Burcu A.</b><span class="voice__rank">Dr. adayı · 🥇 Gold üye</span></div></div>
-            <blockquote>"Deneyim toplayıp seviye atlamak, skor tablosunda yükselmek çalışmayı oyuna çevirdi. Bu kadar keyifli olacağını beklemiyordum."</blockquote>
-            <div class="acorns" aria-label="5 üzerinden 5">★★★★★</div>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Pricing ===== -->
-    <section class="pricing" id="pricing">
-      <div class="wrap">
-        <div class="sec-head">
-          <span class="kicker">PREMIUM KADEMELER</span>
-          <h2 class="display sec-title">Zirveye tırman.</h2>
-          <p class="sec-sub">İhtiyacına uygun kademeyi seç. Dilediğin zaman iptal et.</p>
-        </div>
-        <div class="toggle-row">
-          <span class="toggle-lab" data-plan="monthly">Aylık</span>
-          <button class="switch" id="planSwitch" type="button" role="switch" aria-checked="true" aria-label="Aylık veya yıllık"><i></i></button>
-          <span class="toggle-lab is-on" data-plan="yearly">Yıllık</span>
-          <span class="ribbon">10 ay öde, 12 ay kullan</span>
-        </div>
-
-        <div class="tiers">
-          <article class="tier reveal">
-            <div class="medal medal--bronze">🥉</div>
-            <h3 class="display tier__name">Bronze</h3>
-            <div class="tier__price"><span class="was" data-m="399" data-y="3.999">₺3.999</span><span class="now display"><span class="cur">₺</span><b data-m="199" data-y="1.999">1.999</b><span class="per" data-m="/ay" data-y="/yıl">/yıl</span></span></div>
-            <ul class="tier__feats">
-              <li>🌰 Her ay <b>4.000</b> bonus bakiye</li>
-              <li>✓ Basit istatistikler</li>
-              <li>✓ İleri alt ünitelere atlayabilme</li>
-              <li>✓ Tüm seviyelere bakiye harcamadan erişim</li>
-            </ul>
-            <a href="https://tusmate.app" class="btn btn--ghost btn--block" target="_blank" rel="noopener">Şimdi Başla</a>
-          </article>
-
-          <article class="tier reveal">
-            <div class="medal medal--silver">🥈</div>
-            <h3 class="display tier__name">Silver</h3>
-            <div class="tier__price"><span class="was" data-m="599" data-y="5.999">₺5.999</span><span class="now display"><span class="cur">₺</span><b data-m="299" data-y="2.999">2.999</b><span class="per" data-m="/ay" data-y="/yıl">/yıl</span></span></div>
-            <ul class="tier__feats">
-              <li>🌰 Her ay <b>6.000</b> bonus bakiye</li>
-              <li>✓ Basit istatistikler</li>
-              <li>✓ İleri alt ünitelere atlayabilme</li>
-              <li>✓ Tüm seviyelere bakiye harcamadan erişim</li>
-              <li>✓ Öncelikli destek</li>
-            </ul>
-            <a href="https://tusmate.app" class="btn btn--ghost btn--block" target="_blank" rel="noopener">Şimdi Başla</a>
-          </article>
-
-          <article class="tier tier--gold reveal">
-            <span class="tier__flag">🚩 En popüler</span>
-            <div class="medal medal--gold">🥇</div>
-            <h3 class="display tier__name">Gold Premium</h3>
-            <div class="tier__price"><span class="was" data-m="799" data-y="7.999">₺7.999</span><span class="now display"><span class="cur">₺</span><b data-m="399" data-y="3.999">3.999</b><span class="per" data-m="/ay" data-y="/yıl">/yıl</span></span></div>
-            <ul class="tier__feats">
-              <li><b>🌰 Sınırsız bakiye ∞</b></li>
-              <li>✓ Basit istatistikler</li>
-              <li>✓ İleri alt ünitelere atlayabilme</li>
-              <li>✓ Tüm seviyelere bakiye harcamadan erişim</li>
-              <li>✓ Öncelikli destek</li>
-              <li><b>📊 Detaylı analizler</b></li>
-              <li><b>📚 Tüm kitaplara bakiye harcamadan erişim</b></li>
-            </ul>
-            <a href="https://tusmate.app" class="btn btn--primary btn--block" target="_blank" rel="noopener">Şimdi Başla</a>
-          </article>
-        </div>
-
-        <p class="basecamp">🏕️ <b>Base Camp (Ücretsiz):</b> temel sorular, oyun haritası, günlük görevler ve ayda 2.000 bakiye ile hemen başla.</p>
-
-        <details class="compare">
-          <summary>Tüm kademeleri karşılaştır ▾</summary>
-          <div class="compare__scroll">
-            <table class="ctable">
-              <thead><tr><th>Özellik</th><th>Free</th><th>🥉</th><th>🥈</th><th>🥇</th></tr></thead>
-              <tbody>
-                <tr><td>TUS soruları</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
-                <tr><td>Farklı soru tipleri</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
-                <tr><td>Oyun haritası</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
-                <tr><td>Yanlış cevapları gözden geçirme</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
-                <tr><td>Skor tablosu</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
-                <tr><td>Günlük görevler</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
-                <tr><td>Bildirimler</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
-                <tr><td>Güncel TUS haberleri</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
-                <tr><td>Aylık bakiye</td><td>2.000</td><td>4.000</td><td>6.000</td><td>∞</td></tr>
-                <tr><td>Temel istatistikler</td><td>🔒</td><td>✓</td><td>✓</td><td>✓</td></tr>
-                <tr><td>İleri alt ünitelere atlayabilme</td><td>🔒</td><td>✓</td><td>✓</td><td>✓</td></tr>
-                <tr><td>Tüm seviyelere bakiye harcamadan erişim</td><td>🔒</td><td>✓</td><td>✓</td><td>✓</td></tr>
-                <tr><td>Öncelikli destek</td><td>🔒</td><td>🔒</td><td>✓</td><td>✓</td></tr>
-                <tr><td>Detaylı analizler</td><td>🔒</td><td>🔒</td><td>🔒</td><td>✓</td></tr>
-                <tr><td>Soru açıklamalarına bakiye harcamadan erişim</td><td>🔒</td><td>🔒</td><td>🔒</td><td>✓</td></tr>
-                <tr><td>Tüm kitaplara bakiye harcamadan erişim</td><td>🔒</td><td>🔒</td><td>🔒</td><td>✓</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="compare__note">*Bakiye, seviyelerin ve eğitim materyallerinin kilidini açan dijital kredidir.</p>
-        </details>
-      </div>
-    </section>
-
-    <!-- ===== FAQ ===== -->
-    <section class="faq" id="faq">
-      <div class="wrap wrap--narrow">
-        <div class="sec-head">
-          <span class="kicker">REHBER FINDIK YANITLIYOR</span>
-          <h2 class="display sec-title">Sıkça sorulan sorular.</h2>
-        </div>
-        <div class="acc">
-          <div class="acc__item"><button class="acc__q" type="button" aria-expanded="false">TUSMATE'i ücretsiz deneyebilir miyim?<span class="acc__ic" aria-hidden="true"></span></button><div class="acc__a"><p>Evet. Temel özellikler tamamen ücretsizdir; haritada ilerleyebilir, soru çözebilir ve günlük görevlerini yapabilirsin. Üstelik yeni üyelere ilk 3 gün Gold Premium hediye.</p></div></div>
-          <div class="acc__item"><button class="acc__q" type="button" aria-expanded="false">Bakiye nedir, nasıl kazanılır?<span class="acc__ic" aria-hidden="true"></span></button><div class="acc__a"><p>Bakiye; seviyelerin, kitapların ve soru açıklamalarının kilidini açan dijital kredidir. Her ay ücretsiz bakiye alırsın; premium kademeler her ay daha fazlasını verir.</p></div></div>
-          <div class="acc__item"><button class="acc__q" type="button" aria-expanded="false">Çalışma serim bozulursa ne olur?<span class="acc__ic" aria-hidden="true"></span></button><div class="acc__a"><p>Seri bozulsa da ilerlemen ve kazandığın deneyim kaybolmaz. Seri takvimiyle istikrarını takip eder, istediğin an yeni bir seriye başlarsın.</p></div></div>
-          <div class="acc__item"><button class="acc__q" type="button" aria-expanded="false">Yanlış yaptığım sorular ne oluyor?<span class="acc__ic" aria-hidden="true"></span></button><div class="acc__a"><p>Yeterince yanlış biriktiğinde, tam o sorulardan derlenen sana özel bir alıştırma seviyesi hazırlanır. Böylece eksiklerini tam yerinden kapatırsın.</p></div></div>
-          <div class="acc__item"><button class="acc__q" type="button" aria-expanded="false">Yıllıkta "10 ay öde, 12 ay kullan" nasıl işliyor?<span class="acc__ic" aria-hidden="true"></span></button><div class="acc__a"><p>Yıllık planı seçtiğinde iki ayı hediye ediyoruz: on aylık ücrete on iki ay boyunca tüm premium özelliklere erişirsin.</p></div></div>
-          <div class="acc__item"><button class="acc__q" type="button" aria-expanded="false">İçerikler ve kitaplar güncel mi?<span class="acc__ic" aria-hidden="true"></span></button><div class="acc__a"><p>Sorular, eğitim dokümanları ve kitaplar düzenli olarak güncellenir; TUS müfredatındaki değişikliklere göre içerik sürekli yenilenir.</p></div></div>
-        </div>
-        <a class="faq-ask" href="mailto:info@tusmate.com">Hâlâ soru mu var? Fındık'a sor →</a>
-      </div>
-    </section>
-  </main>
-
-  <!-- ===== Footer / Summit ===== -->
-  <footer class="site-foot">
-    <div class="summit">
-      <div class="wrap summit-inner">
-        <img class="summit__mascot" src="assets/images/logo.webp" alt="" aria-hidden="true" width="720" height="720" loading="lazy" decoding="async" />
-        <div class="summit__copy">
-          <h2 class="display">Zirveye hazır mısın?</h2>
-          <p>Yeni üyelere ilk 3 gün Gold Premium hediye. İlk deneyimini bugün kazan, Fındık seni bekliyor.</p>
-          <a href="https://tusmate.app" class="btn btn--gold btn--lg" target="_blank" rel="noopener">Şimdi Başla</a>
-        </div>
-      </div>
-    </div>
-    <div class="wrap foot-grid">
-      <div class="foot-brand">
-        <span class="brandmark brandmark--foot">TUSMATE</span>
-        <p>TUS hazırlığını bir maceraya çeviren oyunlaştırılmış eğitim platformu.</p>
-        <div class="socials">
-          <a href="https://www.instagram.com/tusmateapp" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 1.8.25 2.2.42.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.17.4.36 1 .42 2.2.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.2-.25 1.8-.42 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.17-1 .36-2.2.42-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-1.8-.25-2.2-.42-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.17-.4-.36-1-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.2.25-1.8.42-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.17 1-.36 2.2-.42C8.4 2.2 8.8 2.2 12 2.2Zm0 1.8c-3.1 0-3.5 0-4.7.07-.9.04-1.4.2-1.7.32-.43.17-.74.37-1.06.7-.32.31-.52.62-.69 1.05-.12.3-.28.8-.32 1.7C3.2 8.5 3.2 8.9 3.2 12s0 3.5.07 4.7c.04.9.2 1.4.32 1.7.17.43.37.74.7 1.06.31.32.62.52 1.05.69.3.12.8.28 1.7.32 1.2.06 1.6.07 4.7.07s3.5 0 4.7-.07c.9-.04 1.4-.2 1.7-.32.43-.17.74-.37 1.06-.7.32-.31.52-.62.69-1.05.12-.3.28-.8.32-1.7.06-1.2.07-1.6.07-4.7s0-3.5-.07-4.7c-.04-.9-.2-1.4-.32-1.7-.17-.43-.37-.74-.7-1.06-.31-.32-.62-.52-1.05-.69-.3-.12-.8-.28-1.7-.32C15.5 4 15.1 4 12 4Zm0 3.06A4.94 4.94 0 1 1 7.06 12 4.94 4.94 0 0 1 12 7.06Zm0 8.14A3.2 3.2 0 1 0 8.8 12 3.2 3.2 0 0 0 12 15.2Zm5.14-8.34a1.15 1.15 0 1 1-1.15-1.15 1.15 1.15 0 0 1 1.15 1.15Z"/></svg></a>
-          <a href="https://youtube.com/@tusmate" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M23.5 6.9a3 3 0 0 0-2.1-2.1C19.5 4.3 12 4.3 12 4.3s-7.5 0-9.4.5A3 3 0 0 0 .5 6.9 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.1 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.1ZM9.6 15.5v-7l6.3 3.5Z"/></svg></a>
-          <a href="https://www.tiktok.com/@tusmate" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M16.6 5.8a4.3 4.3 0 0 1-1-2.8h-3.1v12.2a2.3 2.3 0 1 1-2.3-2.3c.2 0 .5 0 .7.1V9.8a5.5 5.5 0 1 0 4.7 5.4V9.1a7.2 7.2 0 0 0 4.2 1.3V7.3a4.3 4.3 0 0 1-2.9-1.5Z"/></svg></a>
-          <a href="https://www.facebook.com/p/Tusmate-61550260348409" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.6 4.5-4.6 1.3 0 2.6.23 2.6.23v2.9h-1.5c-1.5 0-1.9.9-1.9 1.8V12h3.3l-.5 3.5h-2.8v8.4A12 12 0 0 0 24 12Z"/></svg></a>
-          <a href="https://x.com/tusmate199927" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18.9 2.2h3.6l-7.9 9 9.3 12.3h-7.3l-5.7-7.5-6.6 7.5H.6l8.5-9.7L0 2.2h7.5l5.2 6.9ZM17.6 21.4h2L6.5 4.2H4.4Z"/></svg></a>
-        </div>
-      </div>
-      <div class="foot-col"><h3>Keşfet</h3><ul><li><a href="#map">Oyun Haritası</a></li><li><a href="#pricing">Abonelik</a></li><li><a href="#faq">SSS</a></li></ul></div>
-      <div class="foot-col"><h3>İletişim</h3><ul><li><a href="mailto:info@tusmate.com">info@tusmate.com</a></li></ul></div>
-      <div class="foot-col"><h3>Yasal</h3><ul><li><a href="https://tusmate.app/terms-of-service" target="_blank" rel="noopener">Kullanım Şartları</a></li><li><a href="https://tusmate.app/privacy-policy" target="_blank" rel="noopener">Gizlilik Politikası</a></li></ul></div>
-    </div>
-    <div class="wrap foot-bottom">© 2026 TUSMATE · bilgi toplayan sincapların yuvası.</div>
-  </footer>
-
-  <!-- ===== Structured Data ===== -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": "https://tusmate.com/#website",
-    "url": "https://tusmate.com/",
-    "name": "TUSMATE",
-    "inLanguage": "tr-TR",
-    "publisher": { "@id": "https://tusmate.com/#organization" }
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "@id": "https://tusmate.com/#webpage",
-    "url": "https://tusmate.com/",
-    "name": "TUSMATE - TUS'a Hazırlığın Oyunu",
-    "description": "TUS hazırlığını bir oyuna çeviren platform: 11 ünite, 210 alt ünite, 13.000+ soru, oyun haritası, günlük görevler ve seri sistemi.",
-    "isPartOf": { "@id": "https://tusmate.com/#website" },
-    "about": { "@id": "https://tusmate.com/#software" },
-    "primaryImageOfPage": {
-      "@type": "ImageObject",
-      "url": "https://tusmate.com/assets/images/og_logo.png",
-      "width": 1200,
-      "height": 630
-    },
-    "inLanguage": "tr-TR",
-    "dateModified": "2026-08-06"
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "@id": "https://tusmate.com/#software",
-    "name": "TUSMATE",
-    "applicationCategory": "EducationalApplication",
-    "operatingSystem": "Android, iOS, Web",
-    "url": "https://tusmate.app",
-    "inLanguage": "tr-TR",
-    "publisher": { "@id": "https://tusmate.com/#organization" },
-    "description": "TUS sınavına hazırlanmak için oyunlaştırılmış bir eğitim platformu. 11 ünite, 210 alt ünite, 13.000+ soru; oyun haritası, günlük görevler ve seri sistemi.",
-    "featureList": [
-      "11 ana ünite, 210 alt ünite, 13.000+ soru",
-      "Oyun haritası ile ünite ünite ilerleme",
-      "Günlük görevler ve günlük seri sistemi",
-      "Skor tablosu ve ligler",
-      "Hatalarını İncele: yanlışlardan derlenen kişiye özel alıştırma",
-      "Çoktan seçmeli, boşluk doldurma ve eşleştirme soru tipleri"
-    ],
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5.0",
-      "reviewCount": "150",
-      "bestRating": "5",
-      "worstRating": "1"
-    },
-    "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "TRY",
-      "lowPrice": "0",
-      "highPrice": "3999",
-      "offerCount": "4",
-      "offers": [
-        { "@type": "Offer", "name": "Base Camp (Ücretsiz)", "price": "0", "priceCurrency": "TRY" },
-        { "@type": "Offer", "name": "Bronze Premium (yıllık)", "price": "1999", "priceCurrency": "TRY" },
-        { "@type": "Offer", "name": "Silver Premium (yıllık)", "price": "2999", "priceCurrency": "TRY" },
-        { "@type": "Offer", "name": "Gold Premium (yıllık)", "price": "3999", "priceCurrency": "TRY" }
-      ]
-    }
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": "https://tusmate.com/#organization",
-    "name": "TUSMATE",
-    "url": "https://tusmate.com/",
-    "description": "TUS hazırlığını oyunlaştıran; oyun haritası, günlük görevler ve seri sistemiyle çalışan eğitim platformu.",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://tusmate.com/assets/images/logo.png",
-      "width": 1024,
-      "height": 1024
-    },
-    "sameAs": [
-      "https://www.instagram.com/tusmateapp",
-      "https://youtube.com/@tusmate",
-      "https://www.tiktok.com/@tusmate",
-      "https://www.facebook.com/p/Tusmate-61550260348409",
-      "https://x.com/tusmate199927"
-    ],
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "email": "info@tusmate.com",
-      "contactType": "Customer Support"
-    }
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
+    <script type="application/ld+json">
       {
-        "@type": "Question",
-        "name": "TUSMATE'i ücretsiz deneyebilir miyim?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Evet. Temel özellikler tamamen ücretsizdir; haritada ilerleyebilir, soru çözebilir ve günlük görevlerini yapabilirsin. Üstelik yeni üyelere ilk 3 gün Gold Premium hediye."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Bakiye nedir, nasıl kazanılır?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Bakiye; seviyelerin, kitapların ve soru açıklamalarının kilidini açan dijital kredidir. Her ay ücretsiz bakiye alırsın; premium kademeler her ay daha fazlasını verir."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Çalışma serim bozulursa ne olur?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Seri bozulsa da ilerlemen ve kazandığın deneyim kaybolmaz. Seri takvimiyle istikrarını takip eder, istediğin an yeni bir seriye başlarsın."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Yanlış yaptığım sorular ne oluyor?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yeterince yanlış biriktiğinde, tam o sorulardan derlenen sana özel bir alıştırma seviyesi hazırlanır. Böylece eksiklerini tam yerinden kapatırsın."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Yıllıkta 10 ay öde 12 ay kullan nasıl işliyor?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yıllık planı seçtiğinde iki ayı hediye ediyoruz: on aylık ücrete on iki ay boyunca tüm premium özelliklere erişirsin."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "İçerikler ve kitaplar güncel mi?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Sorular, eğitim dokümanları ve kitaplar düzenli olarak güncellenir; TUS müfredatındaki değişikliklere göre içerik sürekli yenilenir."
-        }
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://tusmate.com/#org",
+            "name": "TUSMATE",
+            "url": "https://tusmate.com/",
+            "logo": "https://tusmate.com/assets/images/apple-touch-icon.png",
+            "email": "info@tusmate.app",
+            "sameAs": [
+              "https://www.instagram.com/tusmateapp",
+              "https://www.tiktok.com/@tusmate",
+              "https://youtube.com/@tusmate",
+              "https://x.com/tusmate199927",
+              "https://apps.apple.com/tr/app/tusmate/id6743790515",
+              "https://play.google.com/store/apps/details?id=app.tusmate.twa"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://tusmate.com/#site",
+            "url": "https://tusmate.com/",
+            "name": "TUSMATE",
+            "inLanguage": "tr",
+            "publisher": { "@id": "https://tusmate.com/#org" }
+          },
+          {
+            "@type": "MobileApplication",
+            "@id": "https://tusmate.com/#app",
+            "name": "TUSMATE",
+            "description": "TUS'a oyun gibi hazırlık: 13.000'den fazla açıklamalı soru, akıllı tekrar, akıllı kitaplar, flash kartlar, TUS denemeleri ve haftalık lig.",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "iOS, Android, Web",
+            "inLanguage": ["tr", "en"],
+            "url": "https://tusmate.com/",
+            "installUrl": [
+              "https://apps.apple.com/tr/app/tusmate/id6743790515",
+              "https://play.google.com/store/apps/details?id=app.tusmate.twa"
+            ],
+            "publisher": { "@id": "https://tusmate.com/#org" },
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY", "description": "Ücretsiz plan; Premium uygulama içi abonelikle." },
+            "featureList": [
+              "13.000'den fazla açıklamalı soru",
+              "11 ders, 210 ünite, 1.300'den fazla seviye",
+              "Akıllı tekrar ve yanlışlar",
+              "Akıllı kitaplar",
+              "1.100 flash kart",
+              "Tam TUS denemesi, mini ve branş denemeleri",
+              "Günlük görevler, seri ve haftalık lig",
+              "Çevrimdışı çalışma"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://tusmate.com/#sss",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "TUSMATE ücretsiz mi?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Evet. Ücretsiz planda her ay 2.000 fındık gelir; seviyeleri, kitapları ve açıklamaları fındıkla açarsın. Premium her şeyi fındık harcamadan açar." }
+              },
+              {
+                "@type": "Question",
+                "name": "Hangi cihazlarda kullanabilirim?",
+                "acceptedAnswer": { "@type": "Answer", "text": "iPhone'da, Android'de ve tarayıcıda (tusmate.app). Aynı hesapla girdiğin her yerde ilerlemen aynıdır." }
+              },
+              {
+                "@type": "Question",
+                "name": "Nasıl giriş yapıyorum?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Google veya Apple hesabınla. Ayrı bir şifre oluşturman gerekmez." }
+              },
+              {
+                "@type": "Question",
+                "name": "İnternet olmadan çalışabilir miyim?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Evet, telefonda. Sıradaki seviyeler ve günün tekrarları 72 saate kadar cihazında kalır; bağlandığında ilerlemen eşitlenir." }
+              },
+              {
+                "@type": "Question",
+                "name": "Premium aboneliğimi nasıl iptal ederim?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Aboneliği aldığın mağazadan: iPhone'da Ayarlar'daki Apple hesabının Abonelikler bölümünden, Android'de Google Play'in Ödemeler ve abonelikler bölümünden. İptal ettiğinde Premium, ödediğin dönemin sonuna kadar açık kalır." }
+              },
+              {
+                "@type": "Question",
+                "name": "Hesabımı nasıl silerim?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Uygulamadaki hesap ayarlarından ya da tusmate.app/delete-account sayfasından. Silme isteğini 7 gün içinde geri alabilirsin." }
+              },
+              {
+                "@type": "Question",
+                "name": "Sorum var, kime yazayım?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Uygulamadaki WhatsApp destek hattına ya da info@tusmate.app adresine yaz." }
+              },
+              {
+                "@type": "Question",
+                "name": "TUSMATE kimler için?",
+                "acceptedAnswer": { "@type": "Answer", "text": "TUS'a hazırlanan tıp öğrencileri, intörnler ve hekimler için. 18 yaş ve üzeri içindir. Sınav hazırlığı içindir, klinik karar için değildir." }
+              }
+            ]
+          }
+        ]
       }
-    ]
-  }
-  </script>
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#icerik">İçeriğe geç</a>
 
-  <script src="assets/js/script.js?v=2" defer></script>
-</body>
+    <header class="top" id="top">
+      <div class="wrap top__in">
+        <a class="brand" href="/" aria-label="TUSMATE ana sayfa">
+          <img src="assets/images/icon-96.png" width="40" height="40" alt="" />
+          <span>TUSMATE</span>
+        </a>
+        <nav class="nav" aria-label="Sayfa bölümleri">
+          <a href="#nasil-calisir">Nasıl çalışır</a>
+          <a href="#ozellikler">Özellikler</a>
+          <a href="#premium">Premium</a>
+          <a href="#sss">Sorular</a>
+        </nav>
+        <a class="btn btn--small" href="#indir">Uygulamayı indir</a>
+      </div>
+    </header>
+
+    <main id="icerik">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero__in">
+          <div>
+            <span class="kicker">Yeni TUSMATE</span>
+            <h1 id="hero-title">TUS’a her gün biraz, <em>oyun gibi</em> hazırlan.</h1>
+            <p class="hero__lead">
+              11 ders, 210 ünite ve 1.300’den fazla seviye tek bir haritada. Her seviye 10 soruluk kısa bir tur:
+              cevaplarsın, açıklamayı okursun, yol açılır.
+            </p>
+            <div class="stores">
+              <a href="https://apps.apple.com/tr/app/tusmate/id6743790515">
+                <img src="assets/images/stores/app-store-tr.svg" width="160" height="52" alt="App Store’dan indirin" />
+              </a>
+              <a href="https://play.google.com/store/apps/details?id=app.tusmate.twa">
+                <img src="assets/images/stores/google-play-tr.svg" width="176" height="52" alt="Google Play’den alın" />
+              </a>
+            </div>
+            <a class="weblink" href="https://tusmate.app">ya da tarayıcında aç: tusmate.app <span aria-hidden="true">→</span></a>
+            <div class="gift">
+              <img src="assets/images/mascot/offering.svg" width="52" height="52" alt="" />
+              <p><strong>3 gün Premium hediye</strong><span>Yeni hesaplarda her şey açık. Ödeme bilgisi istenmez.</span></p>
+            </div>
+          </div>
+          <div class="hero__phone">
+            <div class="phone">
+              <img
+                src="assets/images/screens/map.webp"
+                width="440"
+                height="956"
+                alt="TUSMATE haritası: Dahiliye dersinin ilk seviyeleri yıldızlarla tamamlanmış"
+                fetchpriority="high"
+              />
+            </div>
+            <img class="mascot" src="assets/images/mascot/greeting.svg" width="150" height="150" alt="" />
+          </div>
+        </div>
+      </section>
+
+      <div class="wrap facts">
+        <ul>
+          <li><b>13.000+</b><span>açıklamalı soru</span></li>
+          <li><b>1.300+</b><span>seviye, 11 derste</span></li>
+          <li><b>110+</b><span>akıllı kitap</span></li>
+          <li><b>1.100</b><span>flash kart</span></li>
+        </ul>
+      </div>
+
+      <section class="section wrap" id="nasil-calisir" aria-labelledby="how-title">
+        <div class="section__head">
+          <span class="eyebrow">Nasıl çalışır</span>
+          <h2 id="how-title">Bir seviye, on soru, bir adım ileri</h2>
+          <p>Ne çalışacağını düşünmekle vakit kaybetme. Harita sıradakini gösterir, Dr. Fındık her adımda yanında.</p>
+        </div>
+        <div class="how">
+          <ol class="steps">
+            <li>
+              <h3>Sıradaki seviyeyi aç</h3>
+              <p>Dersler ünitelere, üniteler 10 soruluk seviyelere bölünür. Kaldığın yer hep haritada.</p>
+            </li>
+            <li>
+              <h3>Cevapla, açıklamayı oku</h3>
+              <p>Her sorunun anahtar bilgisi ve tam açıklaması var. Yanlış cevap da sana bir şey öğretir.</p>
+            </li>
+            <li>
+              <h3>Unuttuğun soru geri gelir</h3>
+              <p>Akıllı tekrar, unutmaya başladığın soruları doğru günde önüne getirir.</p>
+            </li>
+          </ol>
+          <div class="phone">
+            <img
+              src="assets/images/screens/question.webp"
+              width="440"
+              height="956"
+              loading="lazy"
+              alt="Bir TUS sorusu: doğru şık işaretli, altında anahtar bilgi"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap" id="ozellikler" aria-labelledby="features-title">
+        <div class="section__head">
+          <span class="eyebrow">Özellikler</span>
+          <h2 id="features-title">Çalıştığın her şey tek uygulamada</h2>
+          <p>Soru, konu anlatımı, tekrar ve deneme ayrı yerlerde değil. Hepsi aynı hesapta, aynı ilerlemede.</p>
+        </div>
+
+        <div class="rows">
+          <article class="row row--mint">
+            <div class="row__shot">
+              <div class="phone">
+                <img src="assets/images/screens/review.webp" width="440" height="956" loading="lazy" alt="Tekrar ekranı: yanlışlar, kaydedilenler, flash kartlar ve denemeler" />
+              </div>
+            </div>
+            <div class="row__text">
+              <img class="row__mascot" src="assets/images/mascot/cards.svg" width="92" height="92" alt="" />
+              <h3>Yanlışların kaybolmaz</h3>
+              <p>Tekrar ekranı yanlış yaptığın soruları, kaydettiklerini ve flash kartlarını bir arada tutar.</p>
+              <ul class="ticks">
+                <li>Yanlışlarını onlu setlerle temizle</li>
+                <li>1.100 flash kartla hızlı tekrar</li>
+                <li>Hızlı turla kısa bir karma tekrar</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="row row--flip">
+            <div class="row__shot">
+              <div class="phone">
+                <img src="assets/images/screens/book.webp" width="440" height="956" loading="lazy" alt="Akıllı kitap: Hematopoezin temelleri konusu, odak süresi ve not alma düğmesi" />
+              </div>
+            </div>
+            <div class="row__text">
+              <img class="row__mascot" src="assets/images/mascot/bookmark.svg" width="92" height="92" alt="" />
+              <h3>Konu anlatımı da yanında</h3>
+              <p>110’dan fazla ünitenin akıllı kitabı uygulamada. Okurken not al, konudan tekrar kartına geç.</p>
+              <ul class="ticks">
+                <li>Notların ve kaldığın yer saklanır</li>
+                <li>Odak süresiyle oku: 5 dakika odak, 2 XP</li>
+                <li>Bölümler arasında tek dokunuşla geç</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="row row--sand">
+            <div class="row__shot">
+              <div class="phone">
+                <img src="assets/images/screens/exams.webp" width="440" height="956" loading="lazy" alt="Deneme Merkezi: tam TUS denemesi, mini deneme ve branş denemesi" />
+              </div>
+            </div>
+            <div class="row__text">
+              <img class="row__mascot" src="assets/images/mascot/coach.svg" width="92" height="92" alt="" />
+              <h3>Sınav gününün provası</h3>
+              <p>Deneme Merkezi’nde TUS’un iki oturumunu baştan sona prova et, eksiklerini sınavdan önce gör.</p>
+              <ul class="ticks">
+                <li>Tam TUS denemesi: 200 soru, 2 × 135 dakika</li>
+                <li>Mini deneme: 20 soru, 27 dakika</li>
+                <li>Branş denemesi: seçtiğin dersten 40 soru</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="row row--flip row--mint">
+            <div class="row__shot">
+              <div class="phone">
+                <img src="assets/images/screens/league.webp" width="440" height="956" loading="lazy" alt="Haftalık lig: ilk üç ve fındık ödülleri" />
+              </div>
+            </div>
+            <div class="row__text">
+              <img class="row__mascot" src="assets/images/mascot/crowned.svg" width="92" height="92" alt="" />
+              <h3>Her gün biraz, her hafta yeni bir lig</h3>
+              <p>Günlük görevler ve seri çalışmayı alışkanlığa çevirir. Haftalık ligde XP topla, ilk üçe gir, fındık kazan.</p>
+              <ul class="ticks">
+                <li>Her gün üç görev, bir sandık</li>
+                <li>Seri ve Nöbet İzni: bir gün kaçırsan da serin korunur</li>
+                <li>Her pazartesi yeniden başlayan lig</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="tiles">
+          <div class="tile">
+            <h3>Çevrimdışı çalışma</h3>
+            <p>Sıradaki seviyeler ve tekrarların 72 saate kadar internetsiz de telefonunda.</p>
+          </div>
+          <div class="tile">
+            <h3>Çalışma analizim</h3>
+            <p>Doğruluğun, süren ve gelişimin tek ekranda.</p>
+          </div>
+          <div class="tile">
+            <h3>Hatırlatma</h3>
+            <p>Çalışma saatini sen seç, o saatte Dr. Fındık hatırlatsın.</p>
+          </div>
+          <div class="tile">
+            <h3>Tek hesap, her yerde</h3>
+            <p>iPhone, Android ve tusmate.app’te aynı hesap, aynı ilerleme.</p>
+          </div>
+          <div class="tile">
+            <h3>Şifresiz giriş</h3>
+            <p>Google veya Apple hesabınla saniyeler içinde gir.</p>
+          </div>
+          <div class="tile">
+            <h3>Destek bir mesaj uzağında</h3>
+            <p>Uygulamadaki WhatsApp hattından ya da <a href="mailto:info@tusmate.app">info@tusmate.app</a> adresinden yaz.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap" id="premium" aria-labelledby="plans-title">
+        <div class="section__head">
+          <span class="eyebrow">Ücretsiz ve Premium</span>
+          <h2 id="plans-title">Ücretsiz başla, hazır olunca Premium’a geç</h2>
+          <p>TUSMATE’in her bölümünü ücretsiz deneyebilirsin. Premium her şeyi fındık harcamadan açar.</p>
+        </div>
+        <div class="plans">
+          <div class="plan">
+            <h3>Ücretsiz</h3>
+            <p class="plan__sub">Her ay 2.000 fındık</p>
+            <ul class="ticks">
+              <li>Seviyeleri 100, kitapları 1.000, açıklamaları 2 fındıkla aç</li>
+              <li>20 flash kart</li>
+              <li>Ayda 1 tam TUS denemesi</li>
+              <li>Haftada 1 mini veya branş denemesi</li>
+            </ul>
+            <p class="plan__note">Kayıt ücretsiz, kart bilgisi istenmez.</p>
+          </div>
+          <div class="plan plan--premium">
+            <span class="plan__flag">İlk 3 gün hediye</span>
+            <h3>Premium</h3>
+            <p class="plan__sub">Her şey açık, fındık harcamadan</p>
+            <ul class="ticks">
+              <li>Tüm seviyeler ve tüm kitaplar</li>
+              <li>1.100 flash kartın hepsi</li>
+              <li>Ayda 3 tam TUS denemesi</li>
+              <li>Sınırsız mini ve branş denemesi</li>
+              <li>İleri seviyelere atlama</li>
+              <li>Analizin tamamı</li>
+            </ul>
+            <p class="plan__note">
+              Aylık veya yıllık abonelik, uygulamanın içinden alınır. İstediğin zaman App Store veya Google Play’den iptal
+              edebilirsin. Güncel fiyatlar uygulamada görünür.
+            </p>
+          </div>
+        </div>
+        <div class="trial">
+          <img src="assets/images/mascot/offering.svg" width="76" height="76" alt="" />
+          <div>
+            <strong>Yeni hesaplara 3 gün Premium hediye</strong>
+            <p>Google veya Apple ile ilk girişinde Premium 3 gün açık. Ödeme bilgisi istenmez; süre bitince ücretsiz planla devam edersin.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap" id="yenilendi" aria-labelledby="back-title">
+        <div class="back">
+          <img src="assets/images/mascot/pleased.svg" width="110" height="110" alt="" />
+          <div>
+            <h2 id="back-title">TUSMATE’i daha önce kullandıysan</h2>
+            <p>
+              Uygulama baştan yazıldı, hesabın ve ilerlemen yerinde: biten seviyelerin, XP’n, kaydettiğin sorular ve kitap notların
+              taşındı. Aynı e-posta adresiyle Google veya Apple ile giriş yapman yeterli. Apple ile girerken e-postanı gizleme.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap faq-wrap" id="sss" aria-labelledby="faq-title">
+        <div class="section__head">
+          <span class="eyebrow">Sorular</span>
+          <h2 id="faq-title">Merak ettiklerin</h2>
+          <p>Burada olmayan bir sorun varsa <a href="mailto:info@tusmate.app">info@tusmate.app</a> adresine yaz.</p>
+          <img class="faq__mascot" src="assets/images/mascot/speaking.svg" width="120" height="120" alt="" />
+        </div>
+        <div class="faq">
+          <details>
+            <summary>TUSMATE ücretsiz mi?</summary>
+            <p>Evet. Ücretsiz planda her ay 2.000 fındık gelir; seviyeleri, kitapları ve açıklamaları fındıkla açarsın. Premium her şeyi fındık harcamadan açar.</p>
+          </details>
+          <details>
+            <summary>Hangi cihazlarda kullanabilirim?</summary>
+            <p>iPhone’da, Android’de ve tarayıcıda (<a href="https://tusmate.app">tusmate.app</a>). Aynı hesapla girdiğin her yerde ilerlemen aynıdır.</p>
+          </details>
+          <details>
+            <summary>Nasıl giriş yapıyorum?</summary>
+            <p>Google veya Apple hesabınla. Ayrı bir şifre oluşturman gerekmez.</p>
+          </details>
+          <details>
+            <summary>İnternet olmadan çalışabilir miyim?</summary>
+            <p>Evet, telefonda. Sıradaki seviyeler ve günün tekrarları 72 saate kadar cihazında kalır; bağlandığında ilerlemen eşitlenir.</p>
+          </details>
+          <details>
+            <summary>Premium aboneliğimi nasıl iptal ederim?</summary>
+            <p>
+              Aboneliği aldığın mağazadan: iPhone’da Ayarlar’daki Apple hesabının Abonelikler bölümünden, Android’de Google Play’in
+              Ödemeler ve abonelikler bölümünden. İptal ettiğinde Premium, ödediğin dönemin sonuna kadar açık kalır.
+            </p>
+          </details>
+          <details>
+            <summary>Hesabımı nasıl silerim?</summary>
+            <p>
+              Uygulamadaki hesap ayarlarından ya da <a href="https://tusmate.app/delete-account">tusmate.app/delete-account</a> sayfasından.
+              Silme isteğini 7 gün içinde geri alabilirsin.
+            </p>
+          </details>
+          <details>
+            <summary>Sorum var, kime yazayım?</summary>
+            <p>Uygulamadaki WhatsApp destek hattına ya da <a href="mailto:info@tusmate.app">info@tusmate.app</a> adresine yaz.</p>
+          </details>
+          <details>
+            <summary>TUSMATE kimler için?</summary>
+            <p>TUS’a hazırlanan tıp öğrencileri, intörnler ve hekimler için. 18 yaş ve üzeri içindir. Sınav hazırlığı içindir, klinik karar için değildir.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="cta" id="indir" aria-labelledby="cta-title">
+        <div class="wrap">
+          <img class="mascot" src="assets/images/mascot/cheering.svg" width="140" height="140" alt="" />
+          <h2 id="cta-title">Bugün ilk seviyeni oyna</h2>
+          <p>On soru, birkaç dakika. Gerisini harita gösterir.</p>
+          <div class="stores">
+            <a href="https://apps.apple.com/tr/app/tusmate/id6743790515">
+              <img src="assets/images/stores/app-store-tr.svg" width="160" height="52" alt="App Store’dan indirin" />
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=app.tusmate.twa">
+              <img src="assets/images/stores/google-play-tr.svg" width="176" height="52" alt="Google Play’den alın" />
+            </a>
+          </div>
+          <a class="weblink" href="https://tusmate.app">ya da tarayıcında aç: tusmate.app <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <div class="foot__grid">
+          <div>
+            <a class="brand" href="/">
+              <img src="assets/images/icon-96.png" width="40" height="40" alt="" />
+              TUSMATE
+            </a>
+            <p class="foot__about">TUS’a oyun gibi hazırlık. 13.000’den fazla açıklamalı soru, tek haritada.</p>
+          </div>
+          <div>
+            <h3>Uygulama</h3>
+            <ul>
+              <li><a href="https://apps.apple.com/tr/app/tusmate/id6743790515">App Store</a></li>
+              <li><a href="https://play.google.com/store/apps/details?id=app.tusmate.twa">Google Play</a></li>
+              <li><a href="https://tusmate.app">tusmate.app</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Yardım</h3>
+            <ul>
+              <li><a href="https://tusmate.app/support">Destek</a></li>
+              <li><a href="https://tusmate.app/delete-account">Hesap silme</a></li>
+              <li><a href="https://tusmate.app/privacy-policy">Gizlilik Politikası</a></li>
+              <li><a href="https://tusmate.app/terms-of-service">Hizmet Şartları</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Bizi takip et</h3>
+            <ul>
+              <li><a href="https://www.instagram.com/tusmateapp">Instagram</a></li>
+              <li><a href="https://www.tiktok.com/@tusmate">TikTok</a></li>
+              <li><a href="https://youtube.com/@tusmate">YouTube</a></li>
+              <li><a href="https://x.com/tusmate199927">X</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="foot__legal">
+          <span>© 2026 TUSMATE · <a href="mailto:info@tusmate.app">info@tusmate.app</a></span>
+          <span>18 yaş ve üzeri içindir. Sınav hazırlığı içindir, klinik karar için değildir.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var top = document.getElementById("top");
+        var on = function () {
+          top.classList.toggle("is-scrolled", window.scrollY > 8);
+        };
+        on();
+        window.addEventListener("scroll", on, { passive: true });
+      })();
+    </script>
+  </body>
 </html>
